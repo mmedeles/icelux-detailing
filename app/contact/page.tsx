@@ -114,7 +114,6 @@ const contactItems = [
     icon: <MapPin size={17} color={ICE} />,
     label: "Service Area",
     value: siteConfig.serviceArea,
-    sub: "Travel fees may apply for appointments more than 20 minutes away",
     href: null,
   },
   {
@@ -130,7 +129,6 @@ const whatToExpect = [
   "We confirm your booking within 24 hours",
   "We arrive at your location on time",
   "Full detail performed at your home or office",
-  "Any additional charges are explained and approved by you before work begins",
   "Photo documentation before & after",
   "100% satisfaction is our standard",
 ];
@@ -143,7 +141,6 @@ export default function ContactPage() {
     name: "", phone: "", email: "", vehicle: "", service: "", enhancements: [] as string[], message: "",
   });
   const [submitted, setSubmitted] = useState(false);
-  const [sendError, setSendError] = useState(false);
   const [quote, setQuote] = useState({
     name: "", phone: "", email: "", vehicle: "", services: [] as string[], condition: "",
   });
@@ -174,18 +171,12 @@ export default function ContactPage() {
       _replyto: form.email,
       _autoresponse: `Hi ${form.name}, thank you for reaching out to IceLux Detailing! We've received your request and will follow up with you within 24 hours to confirm your appointment details and pricing. For faster service, call or text us directly at 725-221-9148. We look forward to taking care of your vehicle! — The IceLux Detailing Team`,
     };
-    setSendError(false);
-    try {
-      const response = await fetch(FORMSPREE_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (response.ok) setSubmitted(true);
-      else setSendError(true);
-    } catch {
-      setSendError(true);
-    }
+    const response = await fetch("https://formspree.io/f/mykvbeya", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) setSubmitted(true);
   };
 
   /* ── Custom quote form ── */
@@ -386,7 +377,7 @@ export default function ContactPage() {
                           Request a Quote
                         </h2>
                         <p style={{ color: MUTED, fontSize: "0.9375rem", lineHeight: 1.7, marginBottom: "2.25rem" }}>
-                          Tell us about your vehicle and what you&apos;re looking for. Package prices are starting prices for vehicles in standard condition.
+                          Tell us about your vehicle and what you&apos;re looking for. We&apos;ll get back to you with a custom quote.
                         </p>
                         <a href="#custom-quote" style={{ display: "flex", alignItems: "center", gap: "0.625rem", background: "rgba(11,191,255,0.06)", border: "1px solid rgba(11,191,255,0.22)", borderRadius: "0.75rem", padding: "0.875rem 1rem", marginTop: "-1rem", marginBottom: "2rem", color: MUTED, fontSize: "0.8125rem", lineHeight: 1.55 }}>
                           <ClipboardList size={16} color={ICE} style={{ flexShrink: 0 }} />
@@ -474,16 +465,12 @@ export default function ContactPage() {
                             </label>
                             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.625rem" }} className="form-row">
                               {[
-                                { id: "ceramic-protective-wash", label: "Ceramic Protective Wash",    price: "$20" },
-                                { id: "icelux-shield",          label: "IceLux Shield",              price: "From $65" },
-                                { id: "icelux-crystal-coat",    label: "IceLux Crystal Coat",        price: "From $90" },
-                                { id: "clay-bar",               label: "Clay Bar Decontamination",   price: "$20" },
+                                { id: "clay-bar",               label: "Clay Bar Decontamination",   price: "$10" },
                                 { id: "leather-treatment",      label: "Leather Treatment",          price: "$40" },
                                 { id: "rubber-mat-renewal",     label: "Rubber Mat Renewal",         price: "$20" },
                                 { id: "black-trim-restoration", label: "Black Trim Restoration",     price: "$40" },
                                 { id: "engine-bay",             label: "Engine Bay Clean & Dressing",price: "$40" },
                                 { id: "interior-glow-up",       label: "Interior Glow-Up",           price: "$20" },
-                                { id: "steam-cleaning",         label: "Steam Cleaning",             price: "$40" },
                               ].map((enh) => {
                                 const checked = form.enhancements.includes(enh.id);
                                 return (
@@ -569,13 +556,6 @@ export default function ContactPage() {
                                       onBlur={() => setFocusedField(null)}
                                       style={{ ...field("message"), resize: "none" as const, lineHeight: "1.6" }} />
                           </div>
-
-                          {sendError && (
-                              <p style={{ color: "#FF9A9A", background: "rgba(255,90,90,0.08)", border: "1px solid rgba(255,90,90,0.25)", borderRadius: "0.75rem", padding: "0.875rem 1rem", fontSize: "0.875rem", lineHeight: 1.6, textAlign: "center" }}>
-                                Something went wrong sending your request. Please call or text{" "}
-                                <a href={`tel:${siteConfig.phone}`} style={{ color: TEXT, textDecoration: "underline" }}>{siteConfig.phone}</a>.
-                              </p>
-                          )}
 
                           {/* Submit */}
                           <button type="submit" className="btn-ice"

@@ -155,16 +155,16 @@ const paintProtection: {
     Icon: Droplets, name: "Ceramic Protective Wash", durability: "Up to 1 Month",
     description: "Ceramic-infused wash that boosts gloss, improves water beading, and leaves a slick hydrophobic finish between major details.",
     saleBadge: "50% Off",
-    pricing: [{ label: "All vehicles", price: "$20", regular: "$40" }],
+    pricing: [{ label: "", price: "$20", regular: "$40" }],
   },
   {
     Icon: Shield, name: "IceLux Shield", durability: "Up to 5 Months",
     description: "Full-body clay decontamination + premium paint sealant. Removes bonded contaminants, enhances gloss, and provides long-lasting hydrophobic protection.",
     saleBadge: "50% Off",
     pricing: [
-      { label: "Cars, SUVs & Trucks", price: "$65",  regular: "$130" },
-      { label: "3rd Row SUVs",        price: "$80",  regular: "$160" },
-      { label: "Sprinter Vans",       price: "$100", regular: "$200" },
+      { label: "Cars, SUVs & Trucks", price: "$65" },
+      { label: "3rd Row SUVs",        price: "$80" },
+      { label: "Sprinter Vans",       price: "$100" },
     ],
   },
   {
@@ -180,7 +180,7 @@ const signatureEnhancements: {
   Icon: React.ComponentType<{ size?: number; color?: string }>;
   name: string; durability: string; price: string; regular?: string; description: string;
 }[] = [
-  { Icon: SmoothSurfaceIcon, name: "Clay Bar Decontamination",   durability: "N/A",            price: "$20", regular: "$30", description: "A deep decontamination treatment that removes embedded contaminants, stubborn surface impurities, and bonded debris from your vehicle's paint. Leaves the exterior noticeably smoother and prepares the paint for enhanced protection and a cleaner finish." },
+  { Icon: SmoothSurfaceIcon, name: "Clay Bar Decontamination",   durability: "N/A",            price: "$10", regular: "$20", description: "A deep decontamination treatment that removes embedded contaminants, stubborn surface impurities, and bonded debris from your vehicle's paint. Leaves the exterior noticeably smoother and prepares the paint for enhanced protection and a cleaner finish." },
   { Icon: LeatherIcon,       name: "Leather Treatment",          durability: "Up to 3 Months", price: "$40",                description: "Nourishes leather, restores softness, and protects against drying and cracking." },
   { Icon: RubberMatIcon,     name: "Rubber Mat Renewal",         durability: "Up to 2 Months", price: "$20", regular: "$40", description: "Restores faded rubber floor mats to a clean, factory-fresh appearance with UV protection." },
   { Icon: TrimRestoreIcon,   name: "Black Trim Restoration",     durability: "6–12 Months",    price: "$40", regular: "$80", description: "Restores faded exterior plastic trim to a rich, deep-black appearance with UV protection." },
@@ -432,9 +432,6 @@ export default function PackagesPage() {
                 );
               })}
             </div>
-            <p style={{ color: MUTED, fontSize: "0.8125rem", textAlign: "center", marginTop: "2.5rem" }}>
-              Add-on prices are for vehicles in standard condition.
-            </p>
           </div>
         </section>
 
