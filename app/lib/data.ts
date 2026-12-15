@@ -1,4 +1,4 @@
-// IceLux Detailing — Static Content
+// IceLux Detailing: Static Content
 
 export const siteConfig = {
   name: "IceLux Detailing",
@@ -47,7 +47,7 @@ export const featuredPackages = [
     id: "signature",
     name: "IceLux Signature",
     badge: "Most Popular",
-    description: "The complete IceLux experience — full interior restoration and exterior detail in one session.",
+    description: "The complete IceLux experience: full interior restoration and exterior detail in one session.",
     highlights: [
       "Full interior deep clean",
       "Exterior hand wash & clay bar",
@@ -61,7 +61,7 @@ export const featuredPackages = [
     id: "blue-diamond",
     name: "Blue Diamond Signature",
     badge: "Premium",
-    description: "A step above — enhanced paint correction and premium interior treatment for the true enthusiast.",
+    description: "A step above, with enhanced paint correction and premium interior treatment for the true enthusiast.",
     highlights: [
       "Everything in Signature",
       "Paint correction (single stage)",
@@ -239,7 +239,7 @@ export const whyChoose = [
   {
     title: "Mobile Convenience",
     description:
-        "We come directly to your home or office — no drop-offs, no waiting rooms, no wasted time.",
+        "We come directly to your home or office. No drop-offs, no waiting rooms, no wasted time.",
     icon: "map-pin",
   },
   {
@@ -251,7 +251,7 @@ export const whyChoose = [
   {
     title: "Transparent Packages",
     description:
-        "Every package lists exactly what's included. No hidden fees, no vague pricing — just clarity.",
+        "Every package lists exactly what's included. No hidden fees, no vague pricing, just clarity.",
     icon: "check-circle",
   },
   {

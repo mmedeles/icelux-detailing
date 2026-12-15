@@ -6,6 +6,7 @@ import { siteConfig } from "@/app/lib/data";
 const navLinks = [
   { href: "/",         label: "Home" },
   { href: "/packages", label: "Packages" },
+  { href: "/commercial", label: "Commercial / Fleet" },
   { href: "/gallery",  label: "Gallery" },
   { href: "/contact",  label: "Contact" },
 ];

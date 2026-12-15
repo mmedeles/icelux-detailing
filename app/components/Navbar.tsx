@@ -10,6 +10,7 @@ import { siteConfig } from "@/app/lib/data";
 const navLinks = [
   { href: "/",         label: "Home" },
   { href: "/packages", label: "Packages" },
+  { href: "/commercial", label: "Commercial / Fleet" },
   { href: "/gallery",  label: "Gallery" },
   { href: "/contact",  label: "Contact" },
 ];
@@ -87,7 +88,7 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* Desktop nav — centred */}
+            {/* Desktop nav: centred */}
             <nav className="nb-desktop-nav"
                  style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", alignItems: "center", gap: "2.25rem" }}>
               {navLinks.map((link) => (

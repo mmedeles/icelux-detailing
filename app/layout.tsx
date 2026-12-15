@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     siteName: "IceLux Detailing",
     title: "IceLux Detailing | Premium Mobile Car Detailing – Iowa Colony, TX",
     description:
-        "Professional mobile car detailing serving Iowa Colony, Pearland, Alvin, Rosharon & surrounding areas. Interior, exterior, ceramic coating — we come to you.",
+        "Professional mobile car detailing serving Iowa Colony, Pearland, Alvin, Rosharon & surrounding areas. Interior, exterior, ceramic coating. We come to you.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "IceLux Detailing — Premium Mobile Car Detailing",
+        alt: "IceLux Detailing | Premium Mobile Car Detailing",
       },
     ],
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "IceLux Detailing | Premium Mobile Car Detailing",
     description:
-        "Professional mobile car detailing serving Iowa Colony & surrounding areas. From dusty to icy — we come to you.",
+        "Professional mobile car detailing serving Iowa Colony & surrounding areas. From dusty to icy, we come to you.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 };
 
 /* ─── LocalBusiness JSON-LD schema ───────────────────────────────
-   This is the single biggest SEO addition — it tells Google
+   This is the single biggest SEO addition: it tells Google
    explicitly that this is a real local business, what it does,
    where it serves, and how to contact it.
 ──────────────────────────────────────────────────────────────── */
@@ -132,7 +132,7 @@ const jsonLd = {
         "itemOffered": {
           "@type": "Service",
           "name": "IceLux Signature",
-          "description": "Full interior & exterior detail — vacuum, surface cleaning, door jambs, hand wash, wheel & tire cleaning, tire dressing, bug removal, glass cleaning.",
+          "description": "Full interior & exterior detail: vacuum, surface cleaning, door jambs, hand wash, wheel & tire cleaning, tire dressing, bug removal, glass cleaning.",
         },
       },
       {
@@ -171,7 +171,7 @@ export default function RootLayout({
   return (
       <html lang="en">
       <head>
-        {/* Google Search Console verification — add token once you have it */}
+        {/* Google Search Console verification: add token once you have it */}
         {/* <meta name="google-site-verification" content="YOUR_TOKEN_HERE" /> */}
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />

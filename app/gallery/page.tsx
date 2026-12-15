@@ -56,7 +56,7 @@ const vehicleJobs = [
   {
     id: "wagoneer-full",
     vehicle: "Jeep Wagoneer",
-    service: "IceLux Signature — Full Detail",
+    service: "IceLux Signature: Full Detail",
     category: "Full Detail",
     thumbnail: "/IMG_1729.jpeg",
     badge: "New",
@@ -83,7 +83,7 @@ const vehicleJobs = [
   {
     id: "cadillac-xt6-full",
     vehicle: "Cadillac XT6",
-    service: "IceLux Signature — Full Detail",
+    service: "IceLux Signature: Full Detail",
     category: "Full Detail",
     thumbnail: "/after cad full 1.jpg",
     badge: null,
@@ -364,7 +364,7 @@ export default function GalleryPage() {
                             </span>
                           </div>
 
-                          {/* Mini photo strip — show first 4 thumbnails */}
+                          {/* Mini photo strip: show first 4 thumbnails */}
                           {job.photos.length > 1 && (
                               <div style={{ display: "flex", gap: "0.375rem", marginTop: "1rem" }}>
                                 {job.photos.slice(0, 4).map((src, idx) => (

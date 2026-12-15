@@ -87,7 +87,7 @@ function StatCounter({ target, suffix, label }: { target: number; suffix: string
   );
 }
 
-/* ─── Section wrapper — guarantees centering at any zoom ─────── */
+/* ─── Section wrapper: guarantees centering at any zoom ─────── */
 function Section({ children, bg, style = {} }: {
   children: React.ReactNode;
   bg?: string;
@@ -152,7 +152,7 @@ export default function Home() {
             <div style={{ width: "100%", maxWidth: "72rem" }}>
               <div className="hero-grid">
 
-                {/* Left — always full width on mobile */}
+                {/* Left: always full width on mobile */}
                 <div className="hero-text">
                   <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem", borderRadius: "9999px", border: "1px solid rgba(11,191,255,0.4)", background: "rgba(11,191,255,0.08)", marginBottom: "2rem", ...anim(100) }}>
                     <MapPin size={11} color="#0BBFFF" />
@@ -192,7 +192,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Right — photo card (hidden on mobile via CSS class) */}
+                {/* Right: photo card (hidden on mobile via CSS class) */}
                 <div className="hero-photo-card" style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateX(0)" : "translateX(30px)", transition: "all 0.9s ease 300ms" }}>
                   <div style={{ position: "relative", width: "100%", maxWidth: "26rem", borderRadius: "1rem", overflow: "hidden", border: "1px solid rgba(11,191,255,0.28)", boxShadow: "0 0 80px rgba(11,191,255,0.10)", aspectRatio: "3/4" }}>
                     <Image src="/wagoneer-interior-hero.png" alt="Jeep Wagoneer interior detailed by IceLux Detailing" fill className="object-cover" />
@@ -231,7 +231,7 @@ export default function Home() {
           <div style={{ width: "100%", maxWidth: "48rem", display: "grid", gridTemplateColumns: "repeat(3,1fr)", padding: "5rem 0", gap: "0" }} className="stats-grid">
             {[
               { target: 5,   suffix: "★", label: "Star Rating - Every Time" },
-              { target: 87,  suffix: "+", label: "Vehicles Detailed" },
+              { target: 95,  suffix: "+", label: "Vehicles Detailed" },
               { target: 100, suffix: "%", label: "Satisfaction Guaranteed" },
             ].map((s, i) => (
                 <div key={i} style={{ borderLeft: i > 0 ? borderTop : "none" }}>
@@ -241,7 +241,7 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* ══ ABOUT — alternating rows ══════════════════════════════ */}
+        {/* ══ ABOUT: alternating rows ══════════════════════════════ */}
         <Section bg="#050912" style={{ paddingTop: "6rem", paddingBottom: "6rem" }}>
           <div style={{ width: "100%", maxWidth: "72rem", display: "flex", flexDirection: "column", gap: "7rem" }}>
 
@@ -277,7 +277,7 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* ══ ABOUT ROW 2 — Premium Quality ═════════════════════════ */}
+        {/* ══ ABOUT ROW 2: Premium Quality ═════════════════════════ */}
         <section style={{ position: "relative", overflow: "hidden", paddingTop: "6rem", paddingBottom: "6rem" }}>
           <div style={{ position: "absolute", inset: 0 }}>
             <Image src="/wagoneer-interior-hero.png" alt="" fill className="object-cover object-center" />
@@ -340,7 +340,7 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* ══ PACKAGES — photo background ═══════════════════════════ */}
+        {/* ══ PACKAGES: photo background ═══════════════════════════ */}
         <section style={{ position: "relative", padding: "6rem 0", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0 }}>
             <Image src="/wagoneer-full.png" alt="packages bg" fill className="object-cover object-center" />

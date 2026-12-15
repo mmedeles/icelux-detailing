@@ -127,7 +127,7 @@ const allPackages = [
         featured: true,
         name: "IceLux Signature",
         label: "Full Interior & Exterior Detail",
-        description: "Restore your vehicle inside and out with a complete detail — vacuuming, surface cleaning, door jambs, interior glass, hand wash, wheel & tire cleaning, tire dressing, bug removal, and glass cleaning.",
+        description: "Restore your vehicle inside and out with a complete detail: vacuuming, surface cleaning, door jambs, interior glass, hand wash, wheel & tire cleaning, tire dressing, bug removal, and glass cleaning.",
         services: [
             "Full interior vacuum",
             "Surface & door jamb cleaning",
@@ -167,7 +167,7 @@ const allPackages = [
         featured: false,
         name: "The Lux Refresh",
         label: "Maintenance Detail",
-        description: "Keep your vehicle fresh between full details — vacuuming, surface wipe-downs, interior & exterior glass, contact wash, wheel cleaning, and tire dressing.",
+        description: "Keep your vehicle fresh between full details: vacuuming, surface wipe-downs, interior & exterior glass, contact wash, wheel cleaning, and tire dressing.",
         services: [
             "Interior vacuum",
             "Surface wipe-downs",
@@ -186,7 +186,7 @@ const allPackages = [
         featured: false,
         name: "The Diamond Lounge",
         label: "Interior Detail",
-        description: "Refresh your vehicle's cabin with a thorough interior detail — vacuuming, floor mat cleaning, dashboard, console, door panels, interior glass, and a complete wipe-down of all interior surfaces.",
+        description: "Refresh your vehicle's cabin with a thorough interior detail: vacuuming, floor mat cleaning, dashboard, console, door panels, interior glass, and a complete wipe-down of all interior surfaces.",
         services: [
             "Full interior vacuum",
             "Floor mat cleaning",
@@ -249,7 +249,7 @@ const paintProtection = [
     {
         Icon: Sparkles,
         name: "IceLux Crystal Coat",
-        description: "Our highest level of paint protection — full-body clay decontamination + advanced ceramic wax for deep shine and long-lasting hydrophobic protection.",
+        description: "Our highest level of paint protection: full-body clay decontamination + advanced ceramic wax for deep shine and long-lasting hydrophobic protection.",
         durability: "Up to 12 Months",
         isSale: false,
         flashSale: null,
@@ -313,7 +313,7 @@ export default function PackagesClient() {
                         Detailing Packages
                     </h1>
                     <p style={{ color: MUTED, fontSize: "1.0625rem", maxWidth: "34rem", lineHeight: 1.75, ...heroAnim(320) }}>
-                        Every package is built for a specific level of care. Choose the one that fits your vehicle — or contact us for a custom quote.
+                        Every package is built for a specific level of care. Choose the one that fits your vehicle: or contact us for a custom quote.
                     </p>
                 </div>
             </section>
@@ -405,7 +405,7 @@ export default function PackagesClient() {
                     <SectionHeader
                         eyebrow="Paint Protection"
                         title="Protect Your Investment"
-                        subtitle="Add a layer of paint protection to any package — from a quick ceramic wash to long-lasting crystal coating." />
+                        subtitle="Add a layer of paint protection to any package: from a quick ceramic wash to long-lasting crystal coating." />
 
                     <div style={{ width: "100%", maxWidth: "72rem", display: "grid", gap: "1.75rem", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}>
                         {paintProtection.map((item, i) => {
@@ -493,7 +493,7 @@ export default function PackagesClient() {
                         Not Sure Which Package Is Right?
                     </h2>
                     <p style={{ color: MUTED, maxWidth: "30rem", fontSize: "1rem", lineHeight: 1.75, marginBottom: "3rem" }}>
-                        Message us or give us a call — we&apos;ll help you pick the right detail for your vehicle and budget.
+                        Message us or give us a call: we&apos;ll help you pick the right detail for your vehicle and budget.
                     </p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
                         <Link href="/contact" className="btn-ice"
