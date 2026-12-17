@@ -158,8 +158,9 @@ export default function Home() {
               <source src="/home-hero.mp4" type="video/mp4" media="(min-width: 768px)" />
               <source src="/home-hero-mobile.mp4" type="video/mp4" />
             </video>
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(105deg,rgba(0,0,0,0.93) 0%,rgba(0,0,0,0.70) 55%,rgba(0,0,0,0.25) 100%)" }} />
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "8rem", background: "linear-gradient(to top,rgba(5,9,18,1),transparent)" }} />
+            {/* Even, light shade over the whole video; text gets its own soft shadow below */}
+            <div style={{ position: "absolute", inset: 0, background: "rgba(5,9,18,0.6)" }} />
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "5rem", background: "linear-gradient(to top,rgba(5,9,18,1),transparent)" }} />
           </div>
 
           <div style={{ position: "relative", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", padding: "7rem 1.25rem 5rem" }}>
@@ -168,7 +169,7 @@ export default function Home() {
 
                 {/* Left: always full width on mobile */}
                 <div className="hero-text">
-                  <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem", borderRadius: "9999px", border: "1px solid rgba(11,191,255,0.4)", background: "rgba(11,191,255,0.08)", marginBottom: "2rem", ...anim(100) }}>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem", borderRadius: "9999px", border: "1px solid rgba(11,191,255,0.4)", background: "rgba(5,9,18,0.65)", marginBottom: "2rem", ...anim(100) }}>
                     <MapPin size={11} color="#0BBFFF" />
                     <span style={{ color: "#0BBFFF", fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                     Serving Iowa Colony &amp; Surrounding Areas
@@ -193,7 +194,7 @@ export default function Home() {
                     <Link href="/contact" className="btn-ice" style={{ padding: "1rem 2rem", borderRadius: "9999px", fontSize: "1rem", fontWeight: 600, letterSpacing: "0.05em", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
                       Book Your Detail <ArrowRight size={16} />
                     </Link>
-                    <Link href="/packages" className="btn-outline-ice" style={{ padding: "1rem 2rem", borderRadius: "9999px", fontSize: "1rem", fontWeight: 600, letterSpacing: "0.05em" }}>
+                    <Link href="/packages" className="btn-outline-ice" style={{ padding: "1rem 2rem", borderRadius: "9999px", fontSize: "1rem", fontWeight: 600, letterSpacing: "0.05em", background: "rgba(5,9,18,0.55)" }}>
                       View Packages
                     </Link>
                   </div>
@@ -568,6 +569,7 @@ export default function Home() {
           align-items: center;
         }
         .hero-text { width: 100%; text-align: left; }
+        .hero-text h1, .hero-text p, .hero-text span { filter: drop-shadow(0 2px 10px rgba(0,0,0,0.55)); }
         .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
         .hero-photo-card { display: none; }
 
