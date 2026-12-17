@@ -101,14 +101,17 @@ export default function CommercialClient() {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => { const t = setTimeout(() => setLoaded(true), 80); return () => clearTimeout(t); }, []);
 
-  // Sprinter clip in the hero collage: muted autoplay; still image when motion is reduced.
+  // Hero videos (background + collage): muted autoplay; still images when motion is reduced.
   const sprinterVideo = useRef<HTMLVideoElement>(null);
+  const heroBgVideo = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    const v = sprinterVideo.current;
-    if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
-    v.muted = true;
-    v.play().catch(() => { /* autoplay blocked: poster stays */ });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const v of [sprinterVideo.current, heroBgVideo.current]) {
+      if (!v) continue;
+      if (reduce) { v.pause(); continue; }
+      v.muted = true;
+      v.play().catch(() => { /* autoplay blocked: poster stays */ });
+    }
   }, []);
   const h = (delay: number): React.CSSProperties => ({
     opacity: loaded ? 1 : 0,
@@ -120,7 +123,15 @@ export default function CommercialClient() {
       <>
         {/* ══ HERO ════════════════════════════════════════════════ */}
         <section style={{ position: "relative", background: BG, overflow: "hidden" }}>
+          {/* Background video: fleet Sprinter detailing, kept dark so the text and collage stay readable */}
+          <video ref={heroBgVideo} className="cm-bg-video" muted autoPlay loop playsInline preload="auto"
+                 poster="/commercial-hero-poster.jpg" aria-hidden="true" tabIndex={-1}>
+            <source src="/commercial-hero.mp4" type="video/mp4" media="(min-width: 768px)" />
+            <source src="/commercial-hero-mobile.mp4" type="video/mp4" />
+          </video>
+          <div aria-hidden className="cm-bg-shade" />
           <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(ellipse 60% 60% at 20% 20%, rgba(11,191,255,0.08) 0%, transparent 70%)" }} />
+          <div aria-hidden style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "6rem", pointerEvents: "none", background: `linear-gradient(to top, ${BG}, transparent)` }} />
           <div className="cm-hero" style={{ position: "relative", maxWidth: "72rem", margin: "0 auto", padding: "4rem 1.25rem 4.5rem" }}>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <p style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", color: ICE, fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "1rem", ...h(100) }}>
@@ -351,6 +362,11 @@ export default function CommercialClient() {
 
         <style>{`
         .cm-hero { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+        .cm-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        .cm-bg-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,9,18,0.86) 0%, rgba(5,9,18,0.80) 55%, rgba(5,9,18,0.92) 100%); }
+        @media (min-width: 1024px) {
+          .cm-bg-shade { background: linear-gradient(100deg, rgba(5,9,18,0.94) 0%, rgba(5,9,18,0.84) 50%, rgba(5,9,18,0.70) 100%); }
+        }
         .cm-collage { position: relative; display: grid; grid-template-columns: 3fr 2fr; gap: 0.875rem; height: 420px; }
         .cm-photo { position: relative; overflow: hidden; border-radius: 1rem; border: ${BORDER}; }
         .cm-photo-side { margin-top: 3rem; margin-bottom: -1rem; }
