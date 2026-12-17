@@ -100,6 +100,16 @@ const showcase = [
 export default function CommercialClient() {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => { const t = setTimeout(() => setLoaded(true), 80); return () => clearTimeout(t); }, []);
+
+  // Sprinter clip in the hero collage: muted autoplay; still image when motion is reduced.
+  const sprinterVideo = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = sprinterVideo.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
+    v.muted = true;
+    v.play().catch(() => { /* autoplay blocked: poster stays */ });
+  }, []);
   const h = (delay: number): React.CSSProperties => ({
     opacity: loaded ? 1 : 0,
     transform: loaded ? "translateY(0)" : "translateY(20px)",
@@ -144,7 +154,11 @@ export default function CommercialClient() {
             {/* Photo collage */}
             <div className="cm-collage" style={h(250)}>
               <div className="cm-photo cm-photo-main">
-                <Image src="/after silver van 2 full.jpg" alt="Silver Mercedes Sprinter van after an IceLux detail" fill priority className="object-cover" sizes="(min-width:1024px) 30vw, 60vw" />
+                <video ref={sprinterVideo} muted autoPlay loop playsInline preload="auto"
+                       poster="/commercial-sprinter-poster.jpg" aria-label="IceLux detailing a Mercedes Sprinter van, inside and out"
+                       style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}>
+                  <source src="/commercial-sprinter.mp4" type="video/mp4" />
+                </video>
               </div>
               <div className="cm-photo cm-photo-side">
                 <Image src="/detail-truck.jpeg" alt="White pickup truck with clean wheels and paint after detailing" fill className="object-cover" style={{ objectPosition: "60% center" }} sizes="(min-width:1024px) 20vw, 40vw" />

@@ -6,7 +6,7 @@ import Image from "next/image";
 import {
   Car, Sparkles, Shield, Calendar, MapPin,
   CheckCircle, MessageCircle, ChevronRight, Star,
-  Phone, ArrowRight,
+  Phone, ArrowRight, Volume2, VolumeX,
 } from "lucide-react";import {
   services, featuredPackages, whyChoose, trustBarItems, siteConfig,
 } from "@/app/lib/data";
@@ -129,6 +129,32 @@ const borderTop = "1px solid rgba(43,203,255,0.10)";
 ══════════════════════════════════════════════════════════════ */
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
+  const heroVideo = useRef<HTMLVideoElement>(null);
+  const [soundOn, setSoundOn] = useState(false);
+  const [motionOk, setMotionOk] = useState(true);
+
+  // Background video: browsers only autoplay muted video, so it starts silent
+  // (muted is also set in JS so iPhones allow it). Visitors can turn sound on.
+  // Devices set to reduce motion get the still poster image instead.
+  useEffect(() => {
+    const v = heroVideo.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.pause();
+      const t = setTimeout(() => setMotionOk(false), 0);
+      return () => clearTimeout(t);
+    }
+    v.muted = true;
+    v.play().catch(() => { /* autoplay blocked: the poster image stays */ });
+  }, []);
+
+  const toggleSound = () => {
+    const v = heroVideo.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    if (!v.muted) { v.volume = 0.8; v.play().catch(() => {}); }
+    setSoundOn(!v.muted);
+  };
   useEffect(() => { const t = setTimeout(() => setLoaded(true), 80); return () => clearTimeout(t); }, []);
 
   const anim = (delay: number): React.CSSProperties => ({
@@ -142,11 +168,21 @@ export default function Home() {
         {/* ══ HERO ══════════════════════════════════════════════════ */}
         <section style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0 }}>
-            <Image src="/porsche-911-hero.jpg" alt="Porsche 911 detailed by IceLux Detailing" fill priority className="object-cover object-[center_42%]"
-                   style={{ transform: loaded ? "scale(1)" : "scale(1.05)", transition: "transform 8s ease" }} />
+            <video ref={heroVideo} className="hero-video" muted autoPlay loop playsInline preload="auto"
+                   poster="/home-hero-poster.jpg" aria-hidden="true" tabIndex={-1}>
+              <source src="/home-hero.mp4" type="video/mp4" media="(min-width: 768px)" />
+              <source src="/home-hero-mobile.mp4" type="video/mp4" />
+            </video>
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(105deg,rgba(0,0,0,0.93) 0%,rgba(0,0,0,0.70) 55%,rgba(0,0,0,0.25) 100%)" }} />
             <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "8rem", background: "linear-gradient(to top,rgba(5,9,18,1),transparent)" }} />
           </div>
+          {motionOk && (
+              <button type="button" className="hero-sound" onClick={toggleSound} aria-pressed={soundOn}
+                      aria-label={soundOn ? "Mute video" : "Turn video sound on"}>
+                {soundOn ? <Volume2 size={15} color="#0BBFFF" /> : <VolumeX size={15} color="#0BBFFF" />}
+                {soundOn ? "Sound On" : "Sound Off"}
+              </button>
+          )}
 
           <div style={{ position: "relative", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", padding: "7rem 1.25rem 5rem" }}>
             <div style={{ width: "100%", maxWidth: "72rem" }}>
@@ -554,6 +590,10 @@ export default function Home() {
           align-items: center;
         }
         .hero-text { width: 100%; text-align: left; }
+        .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        .hero-sound { position: absolute; right: 1rem; top: 1.25rem; z-index: 2; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.95rem; border-radius: 9999px; font-size: 0.8125rem; font-weight: 600; color: #EAF8FF; background: rgba(5,9,18,0.6); border: 1px solid rgba(11,191,255,0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+        .hero-sound:hover { border-color: #0BBFFF; background: rgba(5,9,18,0.8); }
+        @media (min-width: 1024px) { .hero-sound { right: 2rem; top: 2.5rem; } }
         .hero-photo-card { display: none; }
 
         @media (min-width: 900px) {
