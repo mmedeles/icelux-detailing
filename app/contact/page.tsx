@@ -70,7 +70,45 @@ const inputStyle: React.CSSProperties = {
 /* ─── Form settings ──────────────────────────────────── */
 const FORMSPREE_URL = "https://formspree.io/f/mykvbeya";
 const MAX_PHOTOS = 6;
-const MAX_PHOTO_MB = 10;
+const MAX_PHOTO_MB = 20;
+const PHOTO_MAX_SIDE = 1600;
+const PHOTO_MAX_UPLOAD_BYTES = 1_800_000;
+
+/** Shrink a photo to at most 1600px on its longest side as a JPEG. Returns null if the browser can't read it. */
+async function shrinkPhoto(file: File): Promise<Blob | null> {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    for (const quality of [0.82, 0.7, 0.55]) {
+      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", quality));
+      if (blob && blob.size <= PHOTO_MAX_UPLOAD_BYTES) return blob;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Upload one photo to our Cloudflare photo store. Returns its private link, or null on failure. */
+async function uploadPhoto(file: File): Promise<string | null> {
+  const small = (await shrinkPhoto(file))
+      ?? (/^image\/(jpeg|png|webp)$/.test(file.type) && file.size <= PHOTO_MAX_UPLOAD_BYTES ? file : null);
+  if (!small) return null;
+  try {
+    const res = await fetch("/api/quote-photos", { method: "POST", headers: { "Content-Type": small.type || "image/jpeg" }, body: small });
+    const data = await res.json().catch(() => null);
+    return res.ok && data?.ok && typeof data.url === "string" ? data.url : null;
+  } catch {
+    return null;
+  }
+}
 const FLEET_OPTION_LABEL = "Large Commercial / Fleet Vehicle";
 const quoteServiceOptions = [
   "Stain Removal",
@@ -167,7 +205,8 @@ export default function ContactPage() {
   });
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoError, setPhotoError] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "uploading" | "sending" | "done" | "error">("idle");
+  const [photoWarning, setPhotoWarning] = useState("");
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -181,6 +220,11 @@ export default function ContactPage() {
     }, 80);
     return () => clearTimeout(t);
   }, []);
+
+  // The form collapses to the confirmation message, so bring it into view.
+  useEffect(() => {
+    if (status === "done") document.getElementById("custom-quote")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [status]);
 
   const anim = (delay: number): React.CSSProperties => ({
     opacity: loaded ? 1 : 0,
@@ -214,31 +258,50 @@ export default function ContactPage() {
   // Formspree (form mykvbeya) emails IceLux on every submission.
   // _autoresponse sends the client a confirmation email (Formspree paid plans).
   // Photo attachments also require a Formspree plan that supports file uploads.
+  // Formspree's free plan can't receive files, so photos are resized in the browser,
+  // stored on our own Cloudflare hosting (/api/quote-photos), and sent as links.
+  // If photo upload fails for any reason, the request itself still goes through.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setPhotoWarning("");
+    let photoLinks: string[] = [];
+    let failedPhotos = 0;
+    if (photos.length) {
+      setStatus("uploading");
+      const results = await Promise.all(photos.map(uploadPhoto));
+      photoLinks = results.filter((u): u is string => !!u);
+      failedPhotos = photos.length - photoLinks.length;
+    }
     setStatus("sending");
     const otherChosen = form.services.includes("Other");
-    const data = new FormData();
-    data.append("_subject", `Quote request from ${form.name}`);
-    data.append("name", form.name);
-    data.append("phone", form.phone);
-    data.append("email", form.email);
-    data.append("_replyto", form.email);
-    data.append("vehicle", form.vehicle);
-    data.append("services_needed", form.services.length ? form.services.join(", ") : "None selected");
-    if (otherChosen) data.append("other_service_details", form.otherService);
-    data.append("package", form.packageChoice || "Not selected");
-    data.append("preferred_time", form.preferredTime || "Not specified");
-    data.append("vehicle_condition_and_notes", form.notes);
-    data.append("_autoresponse", `Hi ${form.name}, thank you for reaching out to IceLux Detailing! We've received your request and will follow up within 24 hours to confirm your appointment details and pricing. For faster service, call or text us at 725-221-9148. We look forward to taking care of your vehicle! The IceLux Detailing Team`);
-    photos.forEach((p) => data.append("photos", p));
+    const payload: Record<string, string> = {
+      _subject: `Quote request from ${form.name}`,
+      name: form.name,
+      phone: form.phone,
+      email: form.email,
+      vehicle: form.vehicle,
+      services_needed: form.services.length ? form.services.join(", ") : "None selected",
+      ...(otherChosen ? { other_service_details: form.otherService } : {}),
+      package: form.packageChoice || "Not selected",
+      preferred_time: form.preferredTime || "Not specified",
+      vehicle_condition_and_notes: form.notes || "None",
+      _autoresponse: `Hi ${form.name}, thank you for reaching out to IceLux Detailing! We've received your request and will follow up within 24 hours to confirm your appointment details and pricing. For faster service, call or text us at 725-221-9148. We look forward to taking care of your vehicle! The IceLux Detailing Team`,
+    };
+    if (form.email) payload._replyto = form.email;
+    photoLinks.forEach((u, i) => { payload[`photo_${i + 1}`] = u; });
+    if (failedPhotos) payload.photos_note = `Customer attached ${photos.length} photo(s); ${failedPhotos} could not be uploaded. Ask them to text the photos.`;
     try {
       const response = await fetch(FORMSPREE_URL, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
-      setStatus(response.ok ? "done" : "error");
+      if (response.ok) {
+        if (failedPhotos) setPhotoWarning(failedPhotos === photos.length
+            ? "Your request was sent, but your photos didn't upload."
+            : `Your request was sent, but ${failedPhotos} of your photos didn't upload.`);
+        setStatus("done");
+      } else setStatus("error");
     } catch {
       setStatus("error");
     }
@@ -248,6 +311,7 @@ export default function ContactPage() {
     setForm({ name: "", phone: "", email: "", vehicle: "", services: [], otherService: "", packageChoice: "", preferredTime: "", notes: "" });
     setPhotos([]);
     setPhotoError("");
+    setPhotoWarning("");
     setStatus("idle");
   };
 
@@ -381,6 +445,12 @@ export default function ContactPage() {
                         <p style={{ color: MUTED, fontSize: "1rem", lineHeight: 1.75, marginBottom: "2rem", maxWidth: "24rem" }}>
                           We&apos;ll review your details and follow up within 24 hours.
                         </p>
+                        {photoWarning && (
+                            <p style={{ color: "#F5C842", background: "rgba(255,200,50,0.06)", border: "1px solid rgba(255,200,50,0.25)", borderRadius: "0.75rem", padding: "0.875rem 1rem", fontSize: "0.875rem", lineHeight: 1.6, marginTop: "-1rem", marginBottom: "1.75rem", maxWidth: "26rem" }}>
+                              {photoWarning} Please text them to{" "}
+                              <a href={`sms:${siteConfig.phone}`} style={{ color: TEXT, textDecoration: "underline" }}>{siteConfig.phone}</a>.
+                            </p>
+                        )}
                         <button onClick={resetForm}
                                 style={{ color: ICE, fontSize: "0.9375rem", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
                           Send another request
@@ -548,9 +618,9 @@ export default function ContactPage() {
                               </p>
                           )}
 
-                          <button type="submit" className="btn-ice" disabled={status === "sending"}
-                                  style={{ width: "100%", padding: "1.125rem", borderRadius: "9999px", fontSize: "1rem", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", marginTop: "0.25rem", opacity: status === "sending" ? 0.6 : 1 }}>
-                            <Send size={17} /> {status === "sending" ? "Sending..." : "Send Request"}
+                          <button type="submit" className="btn-ice" disabled={status === "sending" || status === "uploading"}
+                                  style={{ width: "100%", padding: "1.125rem", borderRadius: "9999px", fontSize: "1rem", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", marginTop: "0.25rem", opacity: status === "sending" || status === "uploading" ? 0.6 : 1 }}>
+                            <Send size={17} /> {status === "uploading" ? "Uploading photos..." : status === "sending" ? "Sending..." : "Send Request"}
                           </button>
 
                           <p style={{ color: MUTED, fontSize: "0.8125rem", textAlign: "center", lineHeight: 1.6 }}>
