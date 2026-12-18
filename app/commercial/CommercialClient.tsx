@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import BackgroundVideo from "@/app/components/BackgroundVideo";
 import {
   Truck, MapPin, CalendarClock, Camera, ChevronRight, Phone,
   ClipboardList, Bus, Wrench, Car, Shield,
@@ -41,26 +42,10 @@ const steps = [
   { title: "We detail on site", text: "We arrive on the day you choose and hand your vehicles back ready to work." },
 ];
 
-/* ── Muted, looping video that respects reduced motion ── */
-function useAutoplay(ref: React.RefObject<HTMLVideoElement | null>) {
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
-    v.muted = true;
-    v.play().catch(() => { /* autoplay blocked: the poster image stays */ });
-  }, [ref]);
-}
-
 /* ══════════════════════════════════════════════════════════════
    PAGE
 ══════════════════════════════════════════════════════════════ */
 export default function CommercialClient() {
-  const heroVideo = useRef<HTMLVideoElement>(null);
-  const reelVideo = useRef<HTMLVideoElement>(null);
-  useAutoplay(heroVideo);
-  useAutoplay(reelVideo);
-
   const [loaded, setLoaded] = useState(false);
   useEffect(() => { const t = setTimeout(() => setLoaded(true), 60); return () => clearTimeout(t); }, []);
 
@@ -70,11 +55,7 @@ export default function CommercialClient() {
       <div className="cm">
         {/* ══ HERO: the film is the hero ══════════════════════════ */}
         <section className="cm-hero" data-loaded={loaded}>
-          <video ref={heroVideo} className="cm-hero-video" muted autoPlay loop playsInline preload="auto"
-                 poster="/commercial-hero-poster.jpg" aria-hidden="true" tabIndex={-1}>
-            <source src="/commercial-hero.mp4" type="video/mp4" media="(min-width: 768px)" />
-            <source src="/commercial-hero-mobile.mp4" type="video/mp4" />
-          </video>
+          <BackgroundVideo src="/commercial-hero.mp4" mobileSrc="/commercial-hero-mobile.mp4" poster="/commercial-hero-poster.jpg" />
           <div className="cm-hero-fade" aria-hidden="true" />
 
           <div className="cm-hero-copy">
@@ -167,11 +148,8 @@ export default function CommercialClient() {
 
           <div className="cm-results-grid">
             <figure className="cm-reel">
-              <video ref={reelVideo} muted autoPlay loop playsInline preload="metadata"
-                     poster="/commercial-sprinter-poster.jpg"
-                     aria-label="Video of IceLux detailing a Mercedes Sprinter passenger van, inside and out">
-                <source src="/commercial-sprinter.mp4" type="video/mp4" />
-              </video>
+              <BackgroundVideo src="/commercial-sprinter.mp4" poster="/commercial-sprinter-poster.jpg"
+                               label="Video of IceLux detailing a Mercedes Sprinter passenger van, inside and out" />
             </figure>
 
             <div className="cm-ba">
@@ -232,7 +210,6 @@ export default function CommercialClient() {
 
         /* Hero: the three-bay film, shown, not hidden */
         .cm-hero { position: relative; min-height: calc(100svh - 72px); display: flex; align-items: flex-end; overflow: hidden; background: ${BG}; }
-        .cm-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .cm-hero-fade { position: absolute; inset: 0; background:
             linear-gradient(to top, ${BG} 0%, rgba(5,9,18,0.88) 30%, rgba(5,9,18,0.25) 62%, rgba(5,9,18,0.15) 100%); }
         .cm-hero-copy { position: relative; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 3.5rem;
@@ -282,7 +259,6 @@ export default function CommercialClient() {
         .cm-results-head p { color: ${MUTED}; font-size: 0.975rem; line-height: 1.7; margin-top: 0.9rem; }
         .cm-results-grid { display: grid; gap: 1rem; }
         .cm-reel { position: relative; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(43,203,255,0.3); aspect-ratio: 9 / 16; max-height: 78vh; background: ${BG3}; justify-self: center; width: min(100%, 24rem); }
-        .cm-reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .cm-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
         .cm-ba figure { position: relative; aspect-ratio: 4 / 5; border-radius: 0.875rem; overflow: hidden; background: ${BG3}; }
         .cm-ba figcaption { position: absolute; left: 0.75rem; top: 0.75rem; padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 600; background: rgba(5,9,18,0.82); color: ${TEXT}; }

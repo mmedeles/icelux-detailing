@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import BackgroundVideo from "@/app/components/BackgroundVideo";
 import {
   Car, Sparkles, Shield, Calendar, MapPin,
   CheckCircle, MessageCircle, ChevronRight, Star,
@@ -129,17 +130,6 @@ const borderTop = "1px solid rgba(43,203,255,0.10)";
 ══════════════════════════════════════════════════════════════ */
 export default function Home() {
   const [loaded, setLoaded] = useState(false);
-  const heroVideo = useRef<HTMLVideoElement>(null);
-
-  // Silent background video. muted is also set in JS so iPhones allow autoplay.
-  // Devices set to reduce motion get the still poster image instead.
-  useEffect(() => {
-    const v = heroVideo.current;
-    if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
-    v.muted = true;
-    v.play().catch(() => { /* autoplay blocked: the poster image stays */ });
-  }, []);
   useEffect(() => { const t = setTimeout(() => setLoaded(true), 80); return () => clearTimeout(t); }, []);
 
   const anim = (delay: number): React.CSSProperties => ({
@@ -153,11 +143,7 @@ export default function Home() {
         {/* ══ HERO ══════════════════════════════════════════════════ */}
         <section style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0 }}>
-            <video ref={heroVideo} className="hero-video" muted autoPlay loop playsInline preload="auto"
-                   poster="/home-hero-poster.jpg" aria-hidden="true" tabIndex={-1}>
-              <source src="/home-hero.mp4" type="video/mp4" media="(min-width: 768px)" />
-              <source src="/home-hero-mobile.mp4" type="video/mp4" />
-            </video>
+            <BackgroundVideo src="/home-hero.mp4" mobileSrc="/home-hero-mobile.mp4" poster="/home-hero-poster.jpg" />
             {/* Even, light shade over the whole video; text gets its own soft shadow below */}
             <div style={{ position: "absolute", inset: 0, background: "rgba(5,9,18,0.6)" }} />
             <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "5rem", background: "linear-gradient(to top,rgba(5,9,18,1),transparent)" }} />
@@ -570,7 +556,6 @@ export default function Home() {
         }
         .hero-text { width: 100%; text-align: left; }
         .hero-text h1, .hero-text p, .hero-text span { filter: drop-shadow(0 2px 10px rgba(0,0,0,0.55)); }
-        .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
         .hero-photo-card { display: none; }
 
         @media (min-width: 900px) {

@@ -114,3 +114,16 @@ body {
   50%       { opacity: 1; }
 }
 .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+/* ── Background videos (BackgroundVideo component) ─────────────
+   Poster image underneath; the video fades in only once it plays,
+   and the browser's own play button and controls never show. */
+.bgv { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bgv-poster, .bgv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bgv-video { opacity: 0; transition: opacity 0.6s ease; }
+.bgv-video[data-playing="true"] { opacity: 1; }
+.bgv-video::-webkit-media-controls,
+.bgv-video::-webkit-media-controls-panel,
+.bgv-video::-webkit-media-controls-overlay-play-button,
+.bgv-video::-webkit-media-controls-start-playback-button,
+.bgv-video::-webkit-media-controls-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .bgv-video { display: none; } }
