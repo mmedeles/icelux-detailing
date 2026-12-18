@@ -459,7 +459,7 @@ export default function Home() {
                 We come directly to your home, apartment, or office. No drop-offs needed.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginBottom: "2rem" }}>
-                {["Iowa Colony", "Alvin", "Pearland", "Rosharon", "Manvel"].map((area) => (
+                {["Iowa Colony", "Alvin", "Pearland", "Rosharon", "Manvel", "Katy", "Friendswood", "Missouri City", "Angleton", "Sugar Land", "League City"].map((area) => (
                     <span key={area} style={{ padding: "0.5rem 1.25rem", borderRadius: "9999px", background: "rgba(11,191,255,0.05)", border: "1px solid rgba(11,191,255,0.18)", color: "#8EDFFF", fontSize: "0.875rem", fontWeight: 500 }}>
                   {area}
                 </span>
