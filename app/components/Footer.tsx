@@ -72,7 +72,7 @@ export default function Footer() {
                        style={{ height: "150px", width: "auto", objectFit: "contain" }} />
               </div>
               <p style={{ color: "#8CA9BD", fontSize: "0.9rem", lineHeight: 1.8, maxWidth: "22rem", marginBottom: "1.25rem" }}>
-                Premium mobile car detailing serving Iowa Colony and surrounding areas.
+                Premium mobile car detailing serving the Greater Houston area.
                 Professional-grade results delivered directly to your driveway.
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>

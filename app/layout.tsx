@@ -5,13 +5,15 @@ import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "IceLux Detailing | Premium Mobile Car Detailing – Iowa Colony, TX",
+    default: "IceLux Detailing | Premium Mobile Car Detailing – Greater Houston, TX",
     template: "%s | IceLux Detailing",
   },
   description:
-      "IceLux Detailing offers premium mobile car detailing services in Iowa Colony and surrounding areas. Interior restoration, exterior detailing, ceramic coating, and maintenance plans delivered to your driveway.",
+      "IceLux Detailing offers premium mobile car detailing across the Greater Houston area, including Iowa Colony, Pearland, Alvin, Rosharon, and Manvel. Interior restoration, exterior detailing, ceramic coating, and maintenance plans delivered to your driveway.",
   keywords: [
     "mobile car detailing",
+    "mobile car detailing Houston TX",
+    "mobile car detailing Greater Houston",
     "mobile car detailing Iowa Colony TX",
     "mobile car detailing Pearland TX",
     "mobile car detailing Alvin TX",
@@ -36,9 +38,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://iceluxdetailing.com",
     siteName: "IceLux Detailing",
-    title: "IceLux Detailing | Premium Mobile Car Detailing – Iowa Colony, TX",
+    title: "IceLux Detailing | Premium Mobile Car Detailing – Greater Houston, TX",
     description:
-        "Professional mobile car detailing serving Iowa Colony, Pearland, Alvin, Rosharon & surrounding areas. Interior, exterior, ceramic coating. We come to you.",
+        "Professional mobile car detailing serving the Greater Houston area, including Iowa Colony, Pearland, Alvin, and Rosharon. Interior, exterior, ceramic coating. We come to you.",
     images: [
       {
         url: "/og-image.jpg",
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "IceLux Detailing | Premium Mobile Car Detailing",
     description:
-        "Professional mobile car detailing serving Iowa Colony & surrounding areas. From dusty to icy, we come to you.",
+        "Professional mobile car detailing serving the Greater Houston area. From dusty to icy, we come to you.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -82,7 +84,7 @@ const jsonLd = {
   "@type": "LocalBusiness",
   "@id": "https://iceluxdetailing.com",
   "name": "IceLux Detailing",
-  "description": "Premium mobile car detailing serving Iowa Colony, Pearland, Alvin, Rosharon, Manvel and surrounding areas. Interior restoration, exterior detailing, ceramic coating, and paint protection delivered to your driveway.",
+  "description": "Premium mobile car detailing serving the Greater Houston area, including Iowa Colony, Pearland, Alvin, Rosharon, and Manvel. Interior restoration, exterior detailing, ceramic coating, and paint protection delivered to your driveway.",
   "url": "https://iceluxdetailing.com",
   "telephone": "+17252219148",
   "email": "iceluxdetailing@gmail.com",
@@ -92,6 +94,7 @@ const jsonLd = {
   "currenciesAccepted": "USD",
   "paymentAccepted": "Cash, Credit Card, Venmo, Zelle",
   "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Greater Houston", "sameAs": "https://en.wikipedia.org/wiki/Greater_Houston" },
     { "@type": "City", "name": "Iowa Colony", "sameAs": "https://en.wikipedia.org/wiki/Iowa_Colony,_Texas" },
     { "@type": "City", "name": "Pearland",    "sameAs": "https://en.wikipedia.org/wiki/Pearland,_Texas" },
     { "@type": "City", "name": "Alvin",       "sameAs": "https://en.wikipedia.org/wiki/Alvin,_Texas" },

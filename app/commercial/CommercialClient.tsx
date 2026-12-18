@@ -80,7 +80,7 @@ export default function CommercialClient() {
           <div className="cm-hero-copy">
             <h1 className="cm-h1">Detailing for the vans and trucks that run your business</h1>
             <p className="cm-hero-lede">
-              Mobile detailing for commercial vehicles and fleets in Iowa Colony and the surrounding area.
+              Mobile detailing for commercial vehicles and fleets across the Greater Houston area.
               Small vans start at ${Math.min(...allPackages.map((p) => p.commercialVan))}.
             </p>
             <div className="cm-hero-ctas">

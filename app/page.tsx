@@ -172,7 +172,7 @@ export default function Home() {
                   <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem", borderRadius: "9999px", border: "1px solid rgba(11,191,255,0.4)", background: "rgba(5,9,18,0.65)", marginBottom: "2rem", ...anim(100) }}>
                     <MapPin size={11} color="#0BBFFF" />
                     <span style={{ color: "#0BBFFF", fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase" }}>
-                    Serving Iowa Colony &amp; Surrounding Areas
+                    Serving the Greater Houston Area
                   </span>
                   </div>
 
@@ -453,9 +453,9 @@ export default function Home() {
               <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(ellipse at center,rgba(11,191,255,0.05) 0%,transparent 65%)" }} />
               <MapPin size={30} color="#0BBFFF" style={{ marginBottom: "1.25rem" }} />
               <p style={{ color: "#0BBFFF", fontSize: "0.6875rem", fontWeight: 600, letterSpacing: "0.25em", textTransform: "uppercase", marginBottom: "1rem" }}>Service Area</p>
-              <h2 style={{ fontFamily: "var(--font-display,serif)", fontSize: "clamp(1.75rem,4vw,2.5rem)", fontWeight: 700, color: "#EAF8FF", marginBottom: "1.25rem" }}>Iowa Colony &amp; Surrounding Areas</h2>
+              <h2 style={{ fontFamily: "var(--font-display,serif)", fontSize: "clamp(1.75rem,4vw,2.5rem)", fontWeight: 700, color: "#EAF8FF", marginBottom: "1.25rem" }}>The Greater Houston Area</h2>
               <p style={{ color: "#8CA9BD", maxWidth: "28rem", fontSize: "0.9375rem", lineHeight: 1.75, marginBottom: "1.75rem" }}>
-                Mobile detailing available throughout our service area.
+                Mobile detailing throughout the Greater Houston area, including these communities.
                 We come directly to your home, apartment, or office. No drop-offs needed.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem", marginBottom: "2rem" }}>

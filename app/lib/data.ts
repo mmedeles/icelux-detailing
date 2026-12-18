@@ -8,7 +8,7 @@ export const siteConfig = {
   instagram: "@IceLux_Detailing",
   instagramUrl: "https://instagram.com/IceLux_Detailing",
   facebookUrl: "https://www.facebook.com/iceluxdetailing/",
-  serviceArea: "Iowa Colony & Surrounding Areas",
+  serviceArea: "Greater Houston Area",
   bookingUrl: "https://calendly.com/iceluxdetailing/mobile-detail-booking",
 };
 
